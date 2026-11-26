@@ -219,7 +219,7 @@
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                     <a href="{{ path('app_admin_portal') }}" class="btn btn-amber" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Admin Page</a>
-                    <a href="{{ path('app_portal_logout') }}" class="btn btn-slate" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Sign Out</a>
+                    <form method="post" action="{{ path('app_portal_logout') }}" style="display:inline;"><input type="hidden" name="_csrf_token" value="{{ csrf_token('portal_logout') }}"><button type="submit" class="btn btn-slate" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Sign Out</button></form>
                 </div>
             </div>
         {% elseif guestEmail is defined and guestEmail %}
@@ -232,7 +232,7 @@
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                     <a href="{{ path('app_job_index') }}" class="btn btn-emerald" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Job Offers</a>
-                    <a href="{{ path('app_portal_logout') }}" class="btn btn-slate" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Sign Out</a>
+                    <form method="post" action="{{ path('app_portal_logout') }}" style="display:inline;"><input type="hidden" name="_csrf_token" value="{{ csrf_token('portal_logout') }}"><button type="submit" class="btn btn-slate" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Sign Out</button></form>
                 </div>
             </div>
         {% endif %}

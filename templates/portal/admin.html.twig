@@ -165,7 +165,7 @@
 
                 <div class="admin-actions">
                     <a href="{{ path('app_admin_candidates') }}" class="btn btn-blue">Open Full Candidate Table</a>
-                    <a href="{{ path('app_portal_logout') }}" class="btn btn-slate">Sign Out</a>
+                    <form method="post" action="{{ path('app_portal_logout') }}" style="display:inline;"><input type="hidden" name="_csrf_token" value="{{ csrf_token('portal_logout') }}"><button type="submit" class="btn btn-slate">Sign Out</button></form>
                 </div>
             </div>
 
