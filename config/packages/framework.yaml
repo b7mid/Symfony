@@ -1,5 +1,8 @@
+parameters:
+    app_trusted_hosts: '^127\.0\.0\.1(:8000)?$|^localhost(:8000)?$'
+
 framework:
-    trusted_hosts: '^127\.0\.0\.1(:8000)?$|^localhost(:8000)?$'
+    trusted_hosts: '%env(default:app_trusted_hosts:APP_TRUSTED_HOSTS)%'
     secret: '%env(APP_SECRET)%'
 
     session:
