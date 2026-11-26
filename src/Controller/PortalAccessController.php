@@ -137,12 +137,11 @@ class PortalAccessController extends AbstractController
                 return $this->redirectToRoute('app_unified_access');
             }
 
-            if (method_exists($user, 'getPassword') && $user->getPassword()) {
-                if (!$passwordHasher->isPasswordValid($user, $password)) {
-                    $this->recordFailedAttempt($session, $failedAttempts);
-                    $this->addFlash('error', 'Invalid credentials.');
-                    return $this->redirectToRoute('app_unified_access');
-                }
+            $storedPassword = method_exists($user, 'getPassword') ? (string) $user->getPassword() : '';
+            if ($storedPassword === '' || !$passwordHasher->isPasswordValid($user, $password)) {
+                $this->recordFailedAttempt($session, $failedAttempts);
+                $this->addFlash('error', 'Invalid credentials.');
+                return $this->redirectToRoute('app_unified_access');
             }
 
             $session->migrate(true);
@@ -204,8 +203,9 @@ class PortalAccessController extends AbstractController
 
         $appliedJobs = $session->get('applied_jobs', []);
         $jobTitle = method_exists($job, 'getTitle') && $job->getTitle() ? $job->getTitle() : ('Job #' . $id);
-        $note = trim((string) $request->request->get('note', ''));
-        $cvFilename = trim((string) $request->request->get('cv_filename', ''));
+        $note = mb_substr(trim((string) $request->request->get('note', '')), 0, 1000);
+        $rawCv = str_replace('\\', '/', trim((string) $request->request->get('cv_filename', '')));
+        $safeCv = $rawCv !== '' ? mb_substr(basename($rawCv), 0, 255) : '';
 
         if (!in_array($id, $appliedJobs, true)) {
             $appliedJobs[] = $id;
@@ -228,7 +228,7 @@ class PortalAccessController extends AbstractController
                     $candidature->setJob($job);
                 }
                 if (method_exists($candidature, 'setCvFilename')) {
-                    $candidature->setCvFilename($cvFilename !== '' ? $cvFilename : null);
+                    $candidature->setCvFilename($safeCv !== '' ? $safeCv : null);
                 }
 
                 $entityManager->persist($candidature);
@@ -270,9 +270,15 @@ class PortalAccessController extends AbstractController
         ]);
     }
 
-    #[Route('/logout', name: 'app_portal_logout', methods: ['GET', 'POST'])]
+    #[Route('/logout', name: 'app_portal_logout', methods: ['POST'])]
     public function logout(Request $request): Response
     {
+        $token = (string) $request->request->get('_csrf_token', '');
+        if (!$this->isCsrfTokenValid('portal_logout', $token)) {
+            $this->addFlash('error', 'Invalid logout token.');
+            return $this->redirectToRoute('app_unified_access');
+        }
+
         $session = $request->getSession();
         $session->remove('admin_authenticated');
         $session->remove('admin_username');
