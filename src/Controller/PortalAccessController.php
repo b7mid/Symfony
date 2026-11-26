@@ -2,12 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\Candidature;
 use App\Entity\User;
 use App\Repository\JobRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\ParameterBag\ContainerBagInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
@@ -23,8 +23,7 @@ class PortalAccessController extends AbstractController
         UserRepository $userRepository,
         JobRepository $jobRepository,
         EntityManagerInterface $entityManager,
-        UserPasswordHasherInterface $passwordHasher,
-        ContainerBagInterface $params
+        UserPasswordHasherInterface $passwordHasher
     ): Response {
         $session = $request->getSession();
 
@@ -177,8 +176,12 @@ class PortalAccessController extends AbstractController
     }
 
     #[Route('/jobs/{id}/apply', name: 'app_job_apply', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function applyForJob(int $id, Request $request, JobRepository $jobRepository): Response
-    {
+    public function applyForJob(
+        int $id,
+        Request $request,
+        JobRepository $jobRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
         $token = (string) $request->request->get('_csrf_token', '');
         if (!$this->isCsrfTokenValid('apply_job_' . $id, $token)) {
             $this->addFlash('error', 'Invalid application token. Please try again.');
@@ -201,10 +204,37 @@ class PortalAccessController extends AbstractController
 
         $appliedJobs = $session->get('applied_jobs', []);
         $jobTitle = method_exists($job, 'getTitle') && $job->getTitle() ? $job->getTitle() : ('Job #' . $id);
+        $note = trim((string) $request->request->get('note', ''));
+        $cvFilename = trim((string) $request->request->get('cv_filename', ''));
 
         if (!in_array($id, $appliedJobs, true)) {
             $appliedJobs[] = $id;
             $session->set('applied_jobs', $appliedJobs);
+
+            if (class_exists(Candidature::class)) {
+                $candidature = new Candidature();
+                if (method_exists($candidature, 'setCandidat')) {
+                    $candidature->setCandidat($guestEmail);
+                }
+                if (method_exists($candidature, 'setContenu')) {
+                    $candidature->setContenu($note !== '' ? $note : ('Application for ' . $jobTitle));
+                }
+                if (method_exists($candidature, 'setDate')) {
+                    $candidature->setDate(new \DateTime());
+                }
+                if (method_exists($candidature, 'setJobId')) {
+                    $candidature->setJobId($id);
+                } elseif (method_exists($candidature, 'setJob')) {
+                    $candidature->setJob($job);
+                }
+                if (method_exists($candidature, 'setCvFilename')) {
+                    $candidature->setCvFilename($cvFilename !== '' ? $cvFilename : null);
+                }
+
+                $entityManager->persist($candidature);
+                $entityManager->flush();
+            }
+
             $this->addFlash('success', 'Application submitted by ' . $guestEmail . ' for "' . $jobTitle . '".');
         } else {
             $this->addFlash('info', 'You have already applied for "' . $jobTitle . '" with ' . $guestEmail . '.');

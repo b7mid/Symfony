@@ -1,18 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% set identifier = candidate.email ?? candidate.userIdentifier ?? 'Candidate Profile' %}
-
-{% block title %}{{ identifier }} | CS Career Hub{% endblock %}
+{% block title %}Candidate Summary Details | CS Career Hub{% endblock %}
 
 {% block stylesheets %}
 <style>
-    .dossier-shell {
-        max-width: 860px;
+    .astro-cand-dossier {
+        max-width: 880px;
         margin: 0 auto;
-        position: relative;
     }
 
-    .dossier-header-row {
+    .astro-cand-topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -21,27 +18,30 @@
         margin-bottom: 1.5rem;
     }
 
-    .dossier-page-title {
+    .astro-cand-heading {
         margin: 0;
-        font-size: 1.95rem;
+        font-size: 2rem;
         font-weight: 800;
         letter-spacing: -0.02em;
-        color: #f8fafc;
+        color: #f8fafc !important;
     }
 
-    .dossier-card {
+    .astro-cand-panel {
         position: relative;
         overflow: hidden;
-        background: radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
-                    radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.14), transparent 45%),
-                    linear-gradient(160deg, #111827 0%, #090e1a 100%);
-        border: 1px solid rgba(148, 163, 184, 0.24);
+        background-color: #0b1220 !important;
+        background-image:
+            radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 45%),
+            radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.12), transparent 45%),
+            linear-gradient(160deg, #0f172a 0%, #060b14 100%) !important;
+        border: 1px solid rgba(148, 163, 184, 0.28) !important;
         border-radius: 16px;
         padding: 2rem;
-        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        color: #f8fafc !important;
     }
 
-    .dossier-top-meta {
+    .astro-cand-meta-strip {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -49,207 +49,248 @@
         gap: 0.75rem;
         padding-bottom: 1.25rem;
         margin-bottom: 1.5rem;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
 
-    .dossier-id-chip {
+    .astro-cand-badge-id {
         font-family: 'Consolas', 'Courier New', monospace;
         font-size: 0.85rem;
         font-weight: 700;
-        color: #6ee7b7;
-        background: rgba(16, 185, 129, 0.14);
-        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #fcd34d !important;
+        background-color: rgba(245, 158, 11, 0.15) !important;
+        border: 1px solid rgba(245, 158, 11, 0.38);
         padding: 0.35rem 0.75rem;
         border-radius: 8px;
     }
 
-    .dossier-status-chip {
+    .astro-cand-badge-live {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
         font-size: 0.82rem;
         font-weight: 700;
-        color: #38bdf8;
-        background: rgba(56, 189, 248, 0.14);
-        border: 1px solid rgba(56, 189, 248, 0.32);
-        padding: 0.35rem 0.8rem;
+        color: #34d399 !important;
+        background-color: rgba(16, 185, 129, 0.15) !important;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        padding: 0.35rem 0.85rem;
         border-radius: 999px;
     }
 
-    .dossier-profile-banner {
+    .astro-cand-identity-row {
         display: flex;
         align-items: center;
-        gap: 1.15rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .dossier-avatar {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #10b981, #0284c7);
-        color: #ffffff;
-        font-size: 1.45rem;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-    }
-
-    .dossier-field-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 1rem;
         margin-bottom: 1.5rem;
     }
 
-    .dossier-meta-box {
-        background: rgba(15, 23, 42, 0.82);
-        border: 1px solid rgba(148, 163, 184, 0.16);
+    .astro-cand-avatar {
+        width: 52px;
+        height: 52px;
         border-radius: 12px;
-        padding: 1rem 1.15rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #f8fafc !important;
+        background: linear-gradient(135deg, #0284c7, #1d4ed8);
+        border: 1px solid rgba(125, 211, 252, 0.4);
+        flex-shrink: 0;
     }
 
-    .dossier-label {
+    .astro-cand-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .astro-cand-card {
+        background-color: rgba(15, 23, 42, 0.92) !important;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+    }
+
+    .astro-cand-label {
         display: block;
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.09em;
-        color: #94a3b8;
-        margin-bottom: 0.4rem;
+        color: #94a3b8 !important;
+        margin-bottom: 0.45rem;
     }
 
-    .dossier-value-strong {
+    .astro-cand-value {
+        margin: 0;
         font-size: 1.15rem;
         font-weight: 700;
-        color: #f8fafc;
-        margin: 0;
+        color: #f8fafc !important;
+        word-break: break-word;
     }
 
-    .dossier-roles-panel {
-        background: rgba(6, 10, 19, 0.85);
-        border: 1px solid rgba(16, 185, 129, 0.24);
-        border-left: 4px solid #10b981;
+    .astro-cand-roles-box {
+        background-color: rgba(6, 10, 19, 0.92) !important;
+        border: 1px solid rgba(148, 163, 184, 0.2);
         border-radius: 12px;
-        padding: 1.25rem 1.45rem;
+        padding: 1.1rem 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .astro-cand-role-pill {
+        display: inline-block;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #7dd3fc !important;
+        background-color: rgba(56, 189, 248, 0.14) !important;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 0.28rem 0.65rem;
+        border-radius: 7px;
+        margin-right: 0.4rem;
+        margin-top: 0.2rem;
+    }
+
+    .astro-cand-apps-box {
+        background-color: rgba(6, 10, 19, 0.92) !important;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
         margin-bottom: 1.75rem;
     }
 
-    .role-pill {
-        display: inline-block;
-        font-family: 'Consolas', 'Courier New', monospace;
-        font-size: 0.8rem;
-        font-weight: 700;
-        padding: 0.3rem 0.7rem;
-        border-radius: 6px;
-        margin-right: 0.45rem;
-        margin-top: 0.25rem;
-        background: rgba(56, 189, 248, 0.14);
-        color: #7dd3fc;
-        border: 1px solid rgba(56, 189, 248, 0.32);
+    .astro-cand-app-item {
+        padding: 0.75rem 0.9rem;
+        border-radius: 9px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        margin-top: 0.65rem;
     }
 
-    .dossier-actions {
+    .astro-cand-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 0.85rem;
         align-items: center;
     }
 
-    .dossier-back-btn {
+    .astro-cand-btn-back {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
         padding: 0.7rem 1.25rem;
         border-radius: 9px;
-        background: #1e293b;
+        background-color: #1e293b !important;
         border: 1px solid #475569;
-        color: #f8fafc;
+        color: #f8fafc !important;
         font-weight: 600;
         font-size: 0.9rem;
         text-decoration: none;
-        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
-    .dossier-back-btn:hover {
-        background: #334155;
-        border-color: #94a3b8;
+    .astro-cand-btn-back:hover {
+        background-color: #334155 !important;
         transform: translateY(-1px);
     }
 
-    .dossier-secondary-link {
+    .astro-cand-btn-link {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
         padding: 0.7rem 1.2rem;
         border-radius: 9px;
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        color: #7dd3fc;
+        background-color: rgba(56, 189, 248, 0.14) !important;
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        color: #7dd3fc !important;
         font-weight: 600;
         font-size: 0.9rem;
         text-decoration: none;
         transition: background-color 0.2s ease;
     }
 
-    .dossier-secondary-link:hover {
-        background: rgba(56, 189, 248, 0.22);
-        color: #e0f2fe;
+    .astro-cand-btn-link:hover {
+        background-color: rgba(56, 189, 248, 0.24) !important;
+        color: #e0f2fe !important;
     }
 </style>
 {% endblock %}
 
 {% block body %}
-    <div class="dossier-shell">
-        <div class="dossier-header-row">
-            <h1 class="dossier-page-title">Candidate Summary Details</h1>
-            <a href="{{ path('app_candidate_index') }}" class="dossier-back-btn">&larr; Back to Candidates</a>
+    {% set identifier = candidate.email ?? 'N/A' %}
+    {% set initial = identifier|first|upper %}
+
+    <div class="astro-cand-dossier">
+        <div class="astro-cand-topbar">
+            <h1 class="astro-cand-heading">Candidate Summary Details</h1>
+            <a href="{{ path('app_candidate_index') }}" class="astro-cand-btn-back">&larr; Back to Candidates</a>
         </div>
 
-        <div class="dossier-card">
-            <div class="dossier-top-meta">
-                <span class="dossier-id-chip">ID: {{ candidate.id }} &bull; TALENT-DOSSIER</span>
-                <span class="dossier-status-chip">&#9679; Verified Profile</span>
+        <div class="astro-cand-panel">
+            <div class="astro-cand-meta-strip">
+                <span class="astro-cand-badge-id">ID: {{ candidate.id }} &bull; TALENT-DOSSIER</span>
+                <span class="astro-cand-badge-live">&#9679; Verified Profile</span>
             </div>
 
-            <div class="dossier-profile-banner">
-                <div class="dossier-avatar">{{ identifier|slice(0, 1)|upper }}</div>
+            <div class="astro-cand-identity-row">
+                <div class="astro-cand-avatar">{{ initial }}</div>
                 <div>
-                    <span class="dossier-label" style="margin-bottom: 0.15rem;">Candidate Identity</span>
-                    <h2 style="margin: 0; font-size: 1.45rem; color: #f8fafc;">{{ identifier }}</h2>
+                    <span class="astro-cand-label" style="margin-bottom: 0.15rem;">Candidate Identity</span>
+                    <div style="font-size: 1.35rem; font-weight: 800; color: #f8fafc;">{{ identifier }}</div>
                 </div>
             </div>
 
-            <div class="dossier-field-grid">
-                <div class="dossier-meta-box">
-                    <span class="dossier-label">Candidate ID</span>
-                    <p class="dossier-value-strong">#{{ candidate.id }}</p>
+            <div class="astro-cand-grid">
+                <div class="astro-cand-card">
+                    <span class="astro-cand-label">Candidate ID</span>
+                    <p class="astro-cand-value">#{{ candidate.id }}</p>
                 </div>
 
-                <div class="dossier-meta-box">
-                    <span class="dossier-label">Primary Identifier</span>
-                    <p class="dossier-value-strong">{{ identifier }}</p>
+                <div class="astro-cand-card">
+                    <span class="astro-cand-label">Primary Identifier</span>
+                    <p class="astro-cand-value">{{ identifier }}</p>
                 </div>
             </div>
 
-            <div class="dossier-roles-panel">
-                <span class="dossier-label" style="color: #6ee7b7;">Assigned System Roles</span>
+            <div class="astro-cand-roles-box">
+                <span class="astro-cand-label">Assigned System Roles</span>
                 {% if candidate.roles is defined and candidate.roles is not empty %}
                     {% for role in candidate.roles %}
-                        <span class="role-pill">{{ role }}</span>
+                        <span class="astro-cand-role-pill">{{ role }}</span>
                     {% endfor %}
                 {% else %}
-                    <p style="margin: 0.25rem 0 0; color: #94a3b8;">No roles assigned.</p>
+                    <span class="astro-cand-role-pill">ROLE_USER</span>
                 {% endif %}
             </div>
 
-            <div class="dossier-actions">
-                <a href="{{ path('app_candidate_index') }}" class="dossier-back-btn">&larr; Back to Candidates</a>
-                <a href="{{ path('app_job_index') }}" class="dossier-secondary-link">View Job Offers &rarr;</a>
-                <a href="{{ path('app_numbers') }}" class="dossier-secondary-link">CS Market Stats &rarr;</a>
+            <div class="astro-cand-apps-box">
+                <span class="astro-cand-label" style="color: #7dd3fc !important;">Submitted Candidatures ({{ candidatures is defined ? candidatures|length : 0 }})</span>
+                {% if candidatures is defined and candidatures is not empty %}
+                    {% for appItem in candidatures %}
+                        <div class="astro-cand-app-item">
+                            <div style="font-weight: 700; color: #f8fafc;">
+                                #{{ appItem.id }} &bull; Job #{{ appItem.jobId ?? 'N/A' }}
+                            </div>
+                            <div style="color: #cbd5e1; font-size: 0.9rem; margin-top: 0.25rem;">
+                                {{ appItem.contenu ?? '' }}
+                            </div>
+                            {% if appItem.date is defined and appItem.date %}
+                                <div style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.25rem;">
+                                    {{ appItem.date|date('Y-m-d H:i') }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="margin: 0.5rem 0 0; color: #94a3b8; font-size: 0.92rem;">No candidatures recorded yet.</p>
+                {% endif %}
+            </div>
+
+            <div class="astro-cand-actions">
+                <a href="{{ path('app_candidate_index') }}" class="astro-cand-btn-back">&larr; Back to Candidates</a>
+                <a href="{{ path('app_job_index') }}" class="astro-cand-btn-link">View Job Offers &rarr;</a>
+                <a href="{{ path('app_numbers') }}" class="astro-cand-btn-link">CS Market Stats &rarr;</a>
             </div>
         </div>
     </div>
