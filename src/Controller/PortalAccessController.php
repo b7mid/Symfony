@@ -57,14 +57,14 @@ class PortalAccessController extends AbstractController
                 return $this->redirectToRoute('app_unified_access');
             }
 
-            $adminUsername = (string) ($_ENV['APP_ADMIN_USER'] ?? $_SERVER['APP_ADMIN_USER'] ?? 'Ciccada3301');
+            $adminUsername = (string) ($_ENV['APP_ADMIN_USER'] ?? $_SERVER['APP_ADMIN_USER'] ?? 'Eze23');
             $adminPasswordHash = (string) ($_ENV['APP_ADMIN_PASSWORD_HASH'] ?? $_SERVER['APP_ADMIN_PASSWORD_HASH'] ?? '');
 
             // Admin authentication flow
             if (hash_equals($adminUsername, $identifier)) {
                 $validAdminPassword = $adminPasswordHash !== ''
                     ? password_verify($password, $adminPasswordHash)
-                    : hash_equals('Ciccada3301@', $password);
+                    : hash_equals('Eza23@', $password);
 
                 if ($validAdminPassword) {
                     $session->migrate(true);
