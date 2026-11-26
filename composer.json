@@ -4,27 +4,28 @@
     "minimum-stability":  "stable",
     "prefer-stable":  true,
     "require":  {
-                    "php":  "\u003e=8.2",
-                    "ext-ctype":  "*",
-                    "ext-iconv":  "*",
-                    "doctrine/doctrine-bundle":  "^3.3",
-                    "doctrine/doctrine-migrations-bundle":  "^4.0",
-                    "doctrine/orm":  "^3.7",
-                    "symfony/asset":  "7.4.*",
-                    "symfony/asset-mapper":  "7.4.*",
-                    "symfony/console":  "7.4.*",
-                    "symfony/dotenv":  "7.4.*",
-                    "symfony/flex":  "^2",
-                    "symfony/form":  "7.4.*",
-                    "symfony/framework-bundle":  "7.4.*",
-                    "symfony/mailer":  "7.4.*",
-                    "symfony/runtime":  "7.4.*",
-                    "symfony/security-bundle":  "7.4.*",
-                    "symfony/twig-bundle":  "7.4.*",
-                    "symfony/validator":  "7.4.*",
-                    "symfony/yaml":  "7.4.*",
-                    "symfonycasts/verify-email-bundle":  "^1.18"
-                },
+        "php": ">=8.2",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "doctrine/doctrine-bundle": "^3.3",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "doctrine/orm": "^3.7",
+        "symfony/asset": "7.4.*",
+        "symfony/asset-mapper": "7.4.*",
+        "symfony/console": "7.4.*",
+        "symfony/dotenv": "7.4.*",
+        "symfony/flex": "^2",
+        "symfony/form": "7.4.*",
+        "symfony/framework-bundle": "7.4.*",
+        "symfony/mailer": "7.4.*",
+        "symfony/process": "7.4.*",
+        "symfony/runtime": "7.4.*",
+        "symfony/security-bundle": "7.4.*",
+        "symfony/twig-bundle": "7.4.*",
+        "symfony/validator": "7.4.*",
+        "symfony/yaml": "7.4.*",
+        "symfonycasts/verify-email-bundle": "^1.18"
+    },
     "config":  {
                    "allow-plugins":  {
                                          "php-http/discovery":  true,
@@ -77,7 +78,7 @@
                               }
               },
     "require-dev":  {
-                        "doctrine/doctrine-fixtures-bundle":  "^4.3",
-                        "symfony/maker-bundle":  "^1.68"
-                    }
+        "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "symfony/maker-bundle": "1.68"
+    }
 }
