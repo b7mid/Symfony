@@ -133,6 +133,7 @@
         {% block javascripts %}{% endblock %}
     </head>
     <body>
+        <a href="{{ path('app_logout') }}">Logout</a>
         {% set current_route = app.request.attributes.get('_route') %}
         <header>
             <div class="brand-logo">
@@ -140,11 +141,11 @@
                 <span class="brand-badge">Orbital</span>
             </div>
             <nav>
-                <a href="{{ path('app_home') }}" class="{{ current_route == 'app_home' ? 'active' : '' }}">Home</a>
-                <a href="{{ path('app_numbers') }}" class="{{ current_route == 'app_numbers' ? 'active' : '' }}">View Numbers</a>
-                <a href="{{ path('app_job_index') }}" class="{{ current_route starts with 'app_job' ? 'active' : '' }}">Job Offers</a>
-                <a href="{{ path('app_unified_access') }}" class="nav-guest {{ current_route in ['app_unified_access', 'app_login_page'] ? 'active' : '' }}">Login / Register</a>
-                <a href="{{ path('app_admin_portal') }}" class="nav-admin {{ current_route starts with 'app_admin' or current_route starts with 'app_candidate' ? 'active' : '' }}">Admin &amp; Candidates</a>
+                <a href="{{ path('home') }}" class="{{ current_route == 'app_home' ? 'active' : '' }}">Home</a>
+                <a href="{{ (app.routes is defined and app.routes.get('app_numbers') ? path('app_numbers') : path('home')) }}" class="{{ current_route == 'app_numbers' ? 'active' : '' }}">View Numbers</a>
+                <a href="{{ (app.routes is defined and app.routes.get('app_job_index') ? path('app_job_index') : path('home')) }}" class="{{ current_route starts with 'app_job' ? 'active' : '' }}">Job Offers</a>
+                <a href="{{ (app.routes is defined and app.routes.get('app_unified_access') ? path('app_unified_access') : path('app_login')) }}" class="nav-guest {{ current_route in ['app_unified_access', 'app_login_page'] ? 'active' : '' }}">Login / Register</a>
+                <a href="{{ (app.routes is defined and app.routes.get('app_admin_portal') ? path('app_admin_portal') : path('admin_dashboard')) }}" class="nav-admin {{ current_route starts with 'app_admin' or current_route starts with 'app_candidate' ? 'active' : '' }}">Admin &amp; Candidates</a>
             </nav>
         </header>
 
